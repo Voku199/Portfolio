@@ -64,7 +64,7 @@
     var needle = fold(q.value.trim());
     var shown = 0;
     cards.forEach(function (c) {
-      var inCat = cat === 'all' || (cat === 'try' ? c.dataset.can === "1" : c.dataset.cat === cat);
+      var inCat = cat === 'all' || (cat === 'try' ? c.dataset.can === "1" : cat === 'hot' ? c.dataset.hot === "1" : c.dataset.cat === cat);
       var ok = inCat && (!needle || c._text.indexOf(needle) !== -1);
       c.classList.toggle('is-hidden', !ok);
       if (ok) shown++;
@@ -82,6 +82,7 @@
     var by = sortSel.value;
     cards.sort(function (a, b) {
       if (by === 'lines') return b.dataset.lines - a.dataset.lines;
+      if (by === 'commits') return (b.dataset.commits - a.dataset.commits) || (a.dataset.date < b.dataset.date ? 1 : a.dataset.date > b.dataset.date ? -1 : 0);
       if (by === 'name') return a.dataset.name.localeCompare(b.dataset.name, document.documentElement.lang);
       return a.dataset.date < b.dataset.date ? 1 : a.dataset.date > b.dataset.date ? -1 : 0;
     });

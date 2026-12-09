@@ -2,27 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vokudev.cz/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://vokudev.cz/og-image.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vokudev.cz/jak-funguju/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://vokudev.cz/og-image.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vokudev.cz/projekty/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://vokudev.cz/projekty/og.png</image:loc></image:image>
-    <image:image><image:loc>https://vokudev.cz/projekty/shots/sandiff.webp</image:loc></image:image>
-    <image:image><image:loc>https://vokudev.cz/projekty/shots/lid.webp</image:loc></image:image>
-    <image:image><image:loc>https://vokudev.cz/projekty/shots/respawn-lasergame-cb.webp</image:loc></image:image>
+    <image:image><image:loc>https://vokudev.cz/projekty/shots/nagori-studio.webp</image:loc></image:image>
     <image:image><image:loc>https://vokudev.cz/projekty/shots/paprika.webp</image:loc></image:image>
+    <image:image><image:loc>https://vokudev.cz/projekty/shots/respawn-lasergame-cb.webp</image:loc></image:image>
+    <image:image><image:loc>https://vokudev.cz/projekty/shots/bakix.webp</image:loc></image:image>
+    <image:image><image:loc>https://vokudev.cz/projekty/shots/lid.webp</image:loc></image:image>
+    <image:image><image:loc>https://vokudev.cz/projekty/shots/sandiff.webp</image:loc></image:image>
     <image:image><image:loc>https://vokudev.cz/projekty/shots/vr-lasergame.webp</image:loc></image:image>
     <image:image><image:loc>https://vokudev.cz/projekty/shots/dumbai.webp</image:loc></image:image>
     <image:image><image:loc>https://vokudev.cz/projekty/shots/mythicals.webp</image:loc></image:image>
-    <image:image><image:loc>https://vokudev.cz/projekty/shots/nagori-studio.webp</image:loc></image:image>
     <image:image><image:loc>https://vokudev.cz/projekty/shots/knowix.webp</image:loc></image:image>
-    <image:image><image:loc>https://vokudev.cz/projekty/shots/bakix.webp</image:loc></image:image>
   </url>
 </urlset>

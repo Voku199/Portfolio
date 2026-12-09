@@ -12,7 +12,8 @@ dřív, než by archiv ořezal a smazal obrázky. Na takovém počítači použi
 Co je ručně a co samo:
     ručně   tools/projects_data.py  - který projekt se ukáže, název, jedna věta CS/EN, odkaz
     samo    technologie (requirements.txt, package.json, gradle, obsah souborů),
-            počet řádků, datum poslední změny, obrázek
+            počet řádků, datum poslední změny, obrázek,
+            „Často měním“ (pushnuté commity za posledních HOT_DAYS dní, jen projekty s vlastním gitem)
 
 Obrázek projektu se hledá v tomhle pořadí:
     1. tools/shots/<slug>.png|jpg|webp   (screenshot: ručně nebo přes tools/shoot.py)
@@ -29,6 +30,7 @@ import math
 import os
 import random
 import re
+import subprocess
 import sys
 import unicodedata
 from datetime import date, datetime
@@ -174,6 +176,30 @@ def scan(paths):
     return {"lines": lines, "techs": techs, "updated": newest, "tests": tests}
 
 
+def pushed_commits(paths, days):
+    """Commity za posledních `days` dní, které už jsou na remote (origin/*), tj. pushnuté.
+    Složka bez vlastního .git nebo bez remote = 0. Víc složek (jarvis-f1 + f2) se sčítá."""
+    n = 0
+    for p in paths:
+        if not (p / ".git").exists():
+            continue
+        try:
+            out = subprocess.run(["git", "-C", str(p), "rev-list", "--count", "--remotes", f"--since={days}.days"],
+                                 capture_output=True, text=True, timeout=30)
+            n += int(out.stdout.strip() or 0)
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            pass
+    return n
+
+
+def mark_hot(items):
+    """Nejčastěji pushované projekty dostanou hot=True (max HOT_MAX, aspoň HOT_MIN commitů)."""
+    ranked = sorted((p for p in items if p["commits"] >= D.HOT_MIN), key=lambda p: (-p["commits"], p["slug"]))
+    hot = {p["slug"] for p in ranked[:D.HOT_MAX]}
+    for p in items:
+        p["hot"] = p["slug"] in hot
+
+
 def stack_of(p, s):
     """Jazyky (jen ty, co v projektu opravdu něco váží) + frameworky, max 6."""
     if p.get("stack"):
@@ -267,11 +293,23 @@ def host(url):
 
 
 def status_html(p):
+    hot = '<span class="status status--hot" data-t="hot">Často měním</span>' if p.get("hot") else ""
     if p["status"] == "live":
-        return '<span class="status status--live" data-t="live">V provozu</span>'
+        return '<span class="status status--live" data-t="live">V provozu</span>' + hot
+    if hot:                               # „Často měním“ říká víc než „Aktivní“
+        return hot
     if p["status"] == "active":
         return '<span class="status status--wip" data-t="active">Aktivní</span>'
     return ""
+
+
+def commits_html(p):
+    """Jen u často měněných, jinak by všude svítil jeden hromadný commit."""
+    if not p.get("hot"):
+        return ""
+    n = p["commits"]
+    key, word = ("factCommitsFew", "commity") if 2 <= n <= 4 else ("factCommits", "commitů")
+    return f'<span>{cs_num(n)} <span data-t="{key}">{word} za {D.HOT_DAYS} dní</span></span>'
 
 
 ARROW = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
@@ -292,7 +330,7 @@ def card_html(i, p, cats):
     go = (f'<a class="btn d__go" href="{escape(p["url"])}" target="_blank" rel="noopener">{label} '
           f'<span style="opacity:.7;font-weight:400">{escape(host(p["url"]))}</span> {ARROW}</a>') if p["url"] else ""
     return f"""
-<article class="p" id="{p['slug']}" data-status="{p['status'] or ''}" data-cat="{p['cat']}" data-lines="{p['lines']}" data-date="{d:%Y-%m-%d}" data-name="{escape(p['name'].lower())}" data-can="{1 if can_try else 0}" style="--i:{min(i, 16)}">
+<article class="p" id="{p['slug']}" data-status="{p['status'] or ''}" data-cat="{p['cat']}" data-lines="{p['lines']}" data-date="{d:%Y-%m-%d}" data-name="{escape(p['name'].lower())}" data-can="{1 if can_try else 0}" data-commits="{p['commits']}" data-hot="{1 if p.get('hot') else 0}" style="--i:{min(i, 16)}">
   <h2 class="p__h"><button class="p__row" type="button" aria-expanded="false" aria-controls="m-{p['slug']}">
     <span class="p__star" aria-hidden="true">*</span><span class="p__name">{escape(p['name'])}</span><span class="p__dots" aria-hidden="true"></span><span class="p__right">{escape(lang)} · {d.year}</span>
     <span class="p__line" data-p="{p['slug']}">{escape(p['cs'])}</span>
@@ -304,7 +342,7 @@ def card_html(i, p, cats):
       <p class="d__name">{escape(p['name'])}</p>
       <p class="d__desc" data-p="{p['slug']}">{escape(p['cs'])}</p>{try_line}{note}
       <ul class="chips">{chips}</ul>
-      <p class="d__facts"><span>{cs_num(p['lines'])} <span data-t="factLinesWord">řádků</span></span><span>{d.month}/{d.year}</span></p>
+      <p class="d__facts"><span>{cs_num(p['lines'])} <span data-t="factLinesWord">řádků</span></span><span>{d.month}/{d.year}</span>{commits_html(p)}</p>
       {go}
     </div>
   </div></div>
@@ -506,9 +544,11 @@ def from_json():
         updated = datetime.strptime(o["updated"], "%Y-%m-%d").timestamp()
         status = p.get("status") or ("active" if now - updated < 30 * 86400 else None)
         items.append({**p, "slug": slug, "lines": o["lines"], "updated": updated, "stack": p.get("stack") or o["stack"],
-                      "status": status, "url": p.get("url"), "tests": o["tests"], "image": o["image"].rsplit("/", 1)[1]})
+                      "status": status, "url": p.get("url"), "tests": o["tests"], "image": o["image"].rsplit("/", 1)[1],
+                      "commits": o.get("commits", 0)})
     order = {slug: i for i, slug in enumerate(old)}      # stejné datum = pořadí z minula, žádný šum v diffu
     items.sort(key=lambda p: (-p["updated"], order[p["slug"]]))
+    mark_hot(items)
     found = re.search(r'<b>(\d+)</b><span data-t="figLangs">', (OUT / "index.html").read_text(encoding="utf-8"))
     if not found:
         raise SystemExit("v projekty/index.html jsem nenašel počet jazyků")
@@ -542,9 +582,11 @@ def build(root, check=False, use_json=False):
             lang_total[k] = lang_total.get(k, 0) + v
         status = p.get("status") or ("active" if now - s["updated"] < 30 * 86400 else None)
         items.append({**p, "slug": p.get("slug") or slugify(p["name"]), "lines": lines, "updated": s["updated"],
-                      "stack": stack_of(p, s), "status": status, "url": p.get("url"), "tests": s["tests"]})
+                      "stack": stack_of(p, s), "status": status, "url": p.get("url"), "tests": s["tests"],
+                      "commits": pushed_commits(paths, D.HOT_DAYS)})
 
     items.sort(key=lambda p: -p["updated"])
+    mark_hot(items)
     total = sum(lang_total.values())
     langs = sum(1 for v in lang_total.values() if v > 1000)
     if unknown:
@@ -562,9 +604,11 @@ def publish(items, total, langs, root, check, scanned):
     live = sum(1 for p in items if p["status"] == "live")
 
     print(f"{len(items)} projektů, {total} řádků, {langs} jazyků, {live} běží naostro, {sum(1 for p in items if p.get('demo'))} živá dema")
+    hot = sorted((p for p in items if p["hot"]), key=lambda p: -p["commits"])
+    print(f"  často měním ({D.HOT_DAYS} dní):", ", ".join(f"{p['slug']} {p['commits']}" for p in hot) or "nic")
     if check:
         for p in items:
-            print(f"  {p['slug']:<24} {p['cat']:<9} {p['lines']:>7}  {', '.join(p['stack'])}")
+            print(f"  {p['slug']:<24} {p['cat']:<9} {p['lines']:>7} {p['commits']:>4}  {', '.join(p['stack'])}")
         return
 
     # obrázky (při --from-json zůstávají, jak jsou)
@@ -588,6 +632,8 @@ def publish(items, total, langs, root, check, scanned):
     can_try = sum(1 for p in items if p.get("url") and (p.get("demo") or p.get("featured")))
     filters = '<button type="button" class="on" data-f="all" aria-pressed="true"><span data-t="all">Vše</span> <i>{}</i></button>'.format(len(items))
     filters += f'<button type="button" data-f="try" aria-pressed="false"><span data-t="liveFilter">Jde vyzkoušet</span> <i>{can_try}</i></button>'
+    if hot:
+        filters += f'<button type="button" data-f="hot" aria-pressed="false"><span data-t="hotFilter">Často měním</span> <i>{len(hot)}</i></button>'
     filters += "".join(f'<button type="button" data-f="{k}" aria-pressed="false"><span data-cat-label="{k}">{escape(cs)}</span> <i>{counts[k]}</i></button>'
                        for k, (cs, _) in cats.items() if counts[k])
     # jeden znak = jeden projekt, barva a značka podle kategorie
@@ -632,7 +678,7 @@ def publish(items, total, langs, root, check, scanned):
 
     public = [{"name": p["name"], "slug": p["slug"], "category": p["cat"], "cs": p["cs"], "en": p["en"],
                "url": p["url"], "demo": bool(p.get("demo")), "status": p["status"], "stack": p["stack"],
-               "lines": p["lines"], "tests": p["tests"],
+               "lines": p["lines"], "tests": p["tests"], "commits": p["commits"], "hot": p["hot"],
                "updated": datetime.fromtimestamp(p["updated"]).strftime("%Y-%m-%d"),
                "image": f"{D.SITE_URL}/projekty/shots/{p['image']}"} for p in items]
     (OUT / "projects.json").write_text(json.dumps({"generated": today.isoformat(), "projects": public},

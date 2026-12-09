@@ -1,100 +1,6 @@
 {
- "generated": "2026-11-05",
+ "generated": "2026-12-09",
  "projects": [
-  {
-   "name": "SANDIFF",
-   "slug": "sandiff",
-   "category": "web",
-   "cs": "Web LoL týmu kámošů z Písku: zeď plakátů, profily hráčů a ranky z Riot API.",
-   "en": "Site of my friends' LoL team: a wall of posters, player profiles and ranks from the Riot API.",
-   "url": "https://lol.bakix.cz",
-   "demo": true,
-   "status": "live",
-   "stack": [
-    "Python",
-    "JavaScript",
-    "Flask",
-    "SQLite"
-   ],
-   "lines": 2145,
-   "tests": true,
-   "updated": "2026-10-31",
-   "image": "https://vokudev.cz/projekty/shots/sandiff.webp"
-  },
-  {
-   "name": "JARVIS",
-   "slug": "jarvis",
-   "category": "ai",
-   "cs": "Asistent v liště: napíšeš česky, co chceš, a on to v počítači udělá, i bez internetu.",
-   "en": "A tray assistant: type what you want in Czech and it does it on the PC, even offline.",
-   "url": null,
-   "demo": false,
-   "status": "active",
-   "stack": [
-    "Python",
-    "NumPy"
-   ],
-   "lines": 15342,
-   "tests": true,
-   "updated": "2026-10-31",
-   "image": "https://vokudev.cz/projekty/shots/jarvis.svg"
-  },
-  {
-   "name": "LID",
-   "slug": "lid",
-   "category": "web",
-   "cs": "Aplikace školního parlamentu: nápady, tajné hlasování a veřejná nástěnka.",
-   "en": "App for my school parliament: ideas, secret ballots and a public board.",
-   "url": null,
-   "demo": false,
-   "status": "live",
-   "stack": [
-    "Python",
-    "Flask",
-    "SQLite",
-    "PWA"
-   ],
-   "lines": 8688,
-   "tests": true,
-   "updated": "2026-10-31",
-   "image": "https://vokudev.cz/projekty/shots/lid.webp"
-  },
-  {
-   "name": "Kytara za 15 minut",
-   "slug": "kytara-za-15-minut",
-   "category": "web",
-   "cs": "Offline webovka, která učí hrát na kytaru po patnácti minutách denně.",
-   "en": "An offline web app that teaches acoustic guitar fifteen minutes a day.",
-   "url": null,
-   "demo": false,
-   "status": "active",
-   "stack": [
-    "TypeScript",
-    "Vite",
-    "Playwright"
-   ],
-   "lines": 4709,
-   "tests": false,
-   "updated": "2026-10-30",
-   "image": "https://vokudev.cz/projekty/shots/kytara-za-15-minut.svg"
-  },
-  {
-   "name": "PC Tuning",
-   "slug": "pc-tuning",
-   "category": "nastroje",
-   "cs": "Cestovní režim a optimalizace notebooku ve stylu Applu přes PowerShell a C#.",
-   "en": "An Apple-style travel mode and tune-up for my laptop in PowerShell and C#.",
-   "url": null,
-   "demo": false,
-   "status": "active",
-   "stack": [
-    "PowerShell"
-   ],
-   "lines": 2520,
-   "tests": true,
-   "updated": "2026-10-29",
-   "image": "https://vokudev.cz/projekty/shots/pc-tuning.svg"
-  },
   {
    "name": "liteclip",
    "slug": "liteclip",
@@ -112,10 +18,96 @@
     "WinAPI",
     "pystray"
    ],
-   "lines": 3544,
+   "lines": 3967,
    "tests": true,
-   "updated": "2026-10-29",
+   "commits": 1,
+   "hot": false,
+   "updated": "2026-12-08",
    "image": "https://vokudev.cz/projekty/shots/liteclip.svg"
+  },
+  {
+   "name": "AI Prezentace",
+   "slug": "ai-prezentace",
+   "category": "ai",
+   "cs": "Prezentační engine: řeknu, co chci, a Claude to zapíše jako data do slidů.",
+   "en": "A slide engine: I say what I want and Claude writes it into the slides as data.",
+   "url": null,
+   "demo": false,
+   "status": "active",
+   "stack": [
+    "JavaScript",
+    "Python"
+   ],
+   "lines": 8588,
+   "tests": false,
+   "commits": 7,
+   "hot": true,
+   "updated": "2026-12-08",
+   "image": "https://vokudev.cz/projekty/shots/ai-prezentace.svg"
+  },
+  {
+   "name": "Nagori Studio",
+   "slug": "nagori-studio",
+   "category": "web",
+   "cs": "Web indie studia a hry Sparks of Silt se scroll animacemi v čistém JavaScriptu.",
+   "en": "Site for an indie studio and its game Sparks of Silt, with scroll animations in plain JavaScript.",
+   "url": null,
+   "demo": false,
+   "status": "active",
+   "stack": [
+    "Python",
+    "JavaScript",
+    "Flask"
+   ],
+   "lines": 4710,
+   "tests": true,
+   "commits": 1,
+   "hot": false,
+   "updated": "2026-12-05",
+   "image": "https://vokudev.cz/projekty/shots/nagori-studio.webp"
+  },
+  {
+   "name": "Paprika",
+   "slug": "paprika",
+   "category": "nastroje",
+   "cs": "Python knihovna na skládání hudby bez DAW: syntéza, efekty, mix a sampler.",
+   "en": "A Python library for making music without a DAW: synthesis, effects, mixing and a sampler.",
+   "url": null,
+   "demo": false,
+   "status": "active",
+   "stack": [
+    "Python",
+    "ffmpeg",
+    "NumPy",
+    "SciPy"
+   ],
+   "lines": 37844,
+   "tests": true,
+   "commits": 67,
+   "hot": true,
+   "updated": "2026-12-05",
+   "image": "https://vokudev.cz/projekty/shots/paprika.webp"
+  },
+  {
+   "name": "Respawn: členská sekce",
+   "slug": "respawn-clenska-sekce",
+   "category": "klienti",
+   "cs": "Prototyp klientské zóny arény: profil hráče, historie her a žebříčky.",
+   "en": "Prototype member area for the arena: player profile, match history and ladders.",
+   "url": null,
+   "demo": false,
+   "status": "active",
+   "stack": [
+    "Python",
+    "Flask",
+    "PWA"
+   ],
+   "lines": 7237,
+   "tests": true,
+   "commits": 7,
+   "hot": true,
+   "updated": "2026-12-04",
+   "image": "https://vokudev.cz/projekty/shots/respawn-clenska-sekce.svg"
   },
   {
    "name": "Respawn Lasergame ČB",
@@ -132,31 +124,81 @@
     "Flask",
     "Resend",
     "three.js",
-    "discord.py"
+    "Pygame"
    ],
-   "lines": 50502,
+   "lines": 73258,
    "tests": true,
-   "updated": "2026-10-28",
+   "commits": 50,
+   "hot": true,
+   "updated": "2026-12-04",
    "image": "https://vokudev.cz/projekty/shots/respawn-lasergame-cb.webp"
   },
   {
-   "name": "Paprika",
-   "slug": "paprika",
-   "category": "nastroje",
-   "cs": "Python knihovna na skládání hudby bez DAW: syntéza, efekty, mix a sampler.",
-   "en": "A Python library for making music without a DAW: synthesis, effects, mixing and a sampler.",
+   "name": "Bakix",
+   "slug": "bakix",
+   "category": "web",
+   "cs": "AI studijní asistent nad Bakaláři s vlastním OAuth přihlášením a Premium přes Stripe.",
+   "en": "AI study assistant on top of Bakaláři with its own OAuth login and Stripe Premium.",
+   "url": "https://bakix.cz",
+   "demo": false,
+   "status": "live",
+   "stack": [
+    "Python",
+    "Flask",
+    "SQLAlchemy",
+    "SQLite"
+   ],
+   "lines": 7369,
+   "tests": true,
+   "commits": 1,
+   "hot": false,
+   "updated": "2026-11-25",
+   "image": "https://vokudev.cz/projekty/shots/bakix.webp"
+  },
+  {
+   "name": "LID",
+   "slug": "lid",
+   "category": "web",
+   "cs": "Aplikace školního parlamentu: nápady, tajné hlasování a veřejná nástěnka.",
+   "en": "App for my school parliament: ideas, secret ballots and a public board.",
+   "url": null,
+   "demo": false,
+   "status": "live",
+   "stack": [
+    "Python",
+    "TypeScript",
+    "Flask",
+    "React",
+    "SQLite",
+    "PWA"
+   ],
+   "lines": 10052,
+   "tests": true,
+   "commits": 16,
+   "hot": true,
+   "updated": "2026-11-23",
+   "image": "https://vokudev.cz/projekty/shots/lid.webp"
+  },
+  {
+   "name": "8.B → 9.B",
+   "slug": "8b-9b",
+   "category": "web",
+   "cs": "Malý web s profily spolužáků na konec školního roku.",
+   "en": "A small end-of-year site with profiles of my classmates.",
    "url": null,
    "demo": false,
    "status": "active",
    "stack": [
     "Python",
-    "NumPy",
-    "SciPy"
+    "Flask",
+    "three.js"
    ],
-   "lines": 33944,
+   "lines": 5605,
    "tests": true,
-   "updated": "2026-10-28",
-   "image": "https://vokudev.cz/projekty/shots/paprika.webp"
+   "commits": 0,
+   "hot": false,
+   "updated": "2026-11-23",
+   "image": "https://vokudev.cz/projekty/shots/8b-9b.svg"
   },
   {
    "name": "GitHub profil",
@@ -171,10 +213,94 @@
     "Python",
     "SVG"
    ],
-   "lines": 300,
+   "lines": 449,
    "tests": false,
-   "updated": "2026-10-28",
+   "commits": 2,
+   "hot": false,
+   "updated": "2026-11-23",
    "image": "https://vokudev.cz/projekty/shots/github-profil.svg"
+  },
+  {
+   "name": "SANDIFF",
+   "slug": "sandiff",
+   "category": "web",
+   "cs": "Web LoL týmu kámošů z Písku: zeď plakátů, profily hráčů a ranky z Riot API.",
+   "en": "Site of my friends' LoL team: a wall of posters, player profiles and ranks from the Riot API.",
+   "url": "https://lol.bakix.cz",
+   "demo": true,
+   "status": "live",
+   "stack": [
+    "Python",
+    "JavaScript",
+    "Flask",
+    "SQLite"
+   ],
+   "lines": 2145,
+   "tests": true,
+   "commits": 1,
+   "hot": false,
+   "updated": "2026-10-31",
+   "image": "https://vokudev.cz/projekty/shots/sandiff.webp"
+  },
+  {
+   "name": "JARVIS",
+   "slug": "jarvis",
+   "category": "ai",
+   "cs": "Asistent v liště: napíšeš česky, co chceš, a on to v počítači udělá, i bez internetu.",
+   "en": "A tray assistant: type what you want in Czech and it does it on the PC, even offline.",
+   "url": null,
+   "demo": false,
+   "status": null,
+   "stack": [
+    "Python",
+    "NumPy"
+   ],
+   "lines": 15342,
+   "tests": true,
+   "commits": 2,
+   "hot": false,
+   "updated": "2026-10-31",
+   "image": "https://vokudev.cz/projekty/shots/jarvis.svg"
+  },
+  {
+   "name": "Kytara za 15 minut",
+   "slug": "kytara-za-15-minut",
+   "category": "web",
+   "cs": "Offline webovka, která učí hrát na kytaru po patnácti minutách denně.",
+   "en": "An offline web app that teaches acoustic guitar fifteen minutes a day.",
+   "url": null,
+   "demo": false,
+   "status": null,
+   "stack": [
+    "TypeScript",
+    "Vite",
+    "Playwright"
+   ],
+   "lines": 4709,
+   "tests": false,
+   "commits": 1,
+   "hot": false,
+   "updated": "2026-10-30",
+   "image": "https://vokudev.cz/projekty/shots/kytara-za-15-minut.svg"
+  },
+  {
+   "name": "PC Tuning",
+   "slug": "pc-tuning",
+   "category": "nastroje",
+   "cs": "Cestovní režim a optimalizace notebooku ve stylu Applu přes PowerShell a C#.",
+   "en": "An Apple-style travel mode and tune-up for my laptop in PowerShell and C#.",
+   "url": null,
+   "demo": false,
+   "status": null,
+   "stack": [
+    "PowerShell"
+   ],
+   "lines": 2520,
+   "tests": true,
+   "commits": 1,
+   "hot": false,
+   "updated": "2026-10-29",
+   "image": "https://vokudev.cz/projekty/shots/pc-tuning.svg"
   },
   {
    "name": "Halloween Jukebox",
@@ -184,7 +310,7 @@
    "en": "Party guests queue songs from their phones, played through Spotify or YouTube via a Pi.",
    "url": null,
    "demo": false,
-   "status": "active",
+   "status": null,
    "stack": [
     "Python",
     "JavaScript",
@@ -194,6 +320,8 @@
    ],
    "lines": 2670,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-10-26",
    "image": "https://vokudev.cz/projekty/shots/halloween-jukebox.svg"
   },
@@ -215,6 +343,8 @@
    ],
    "lines": 5212,
    "tests": true,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-10-24",
    "image": "https://vokudev.cz/projekty/shots/vr-lasergame.webp"
   },
@@ -226,7 +356,7 @@
    "en": "Locks a folder with a password using real AES-256-GCM encryption, not just hiding it.",
    "url": null,
    "demo": false,
-   "status": "active",
+   "status": null,
    "stack": [
     "Python",
     "AES-256-GCM",
@@ -234,26 +364,10 @@
    ],
    "lines": 332,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-10-16",
    "image": "https://vokudev.cz/projekty/shots/folderlock.svg"
-  },
-  {
-   "name": "AI Prezentace",
-   "slug": "ai-prezentace",
-   "category": "ai",
-   "cs": "Prezentační engine: řeknu, co chci, a Claude to zapíše jako data do slidů.",
-   "en": "A slide engine: I say what I want and Claude writes it into the slides as data.",
-   "url": null,
-   "demo": false,
-   "status": "active",
-   "stack": [
-    "JavaScript",
-    "Python"
-   ],
-   "lines": 7366,
-   "tests": false,
-   "updated": "2026-10-15",
-   "image": "https://vokudev.cz/projekty/shots/ai-prezentace.svg"
   },
   {
    "name": "DumbAI",
@@ -273,6 +387,8 @@
    ],
    "lines": 1735,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-10-13",
    "image": "https://vokudev.cz/projekty/shots/dumbai.webp"
   },
@@ -284,7 +400,7 @@
    "en": "Minecraft plugin: eight mythic weapons, one per server, three lives and a secret Death Note.",
    "url": null,
    "demo": false,
-   "status": "active",
+   "status": null,
    "stack": [
     "Java",
     "Python",
@@ -293,6 +409,8 @@
    ],
    "lines": 6769,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-10-12",
    "image": "https://vokudev.cz/projekty/shots/mythicals.webp"
   },
@@ -304,7 +422,7 @@
    "en": "A bot you tell what your server should look like, and Claude builds it with tool use.",
    "url": null,
    "demo": false,
-   "status": "active",
+   "status": null,
    "stack": [
     "Python",
     "discord.py",
@@ -314,6 +432,8 @@
    ],
    "lines": 2397,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-10-10",
    "image": "https://vokudev.cz/projekty/shots/discord-builder.svg"
   },
@@ -325,7 +445,7 @@
    "en": "An OBS overlay where the sticker of whoever is talking on Discord bounces around.",
    "url": null,
    "demo": false,
-   "status": "active",
+   "status": null,
    "stack": [
     "Python",
     "JavaScript",
@@ -335,27 +455,10 @@
    ],
    "lines": 2356,
    "tests": true,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-10-09",
    "image": "https://vokudev.cz/projekty/shots/podcast-studio.svg"
-  },
-  {
-   "name": "Nagori Studio",
-   "slug": "nagori-studio",
-   "category": "web",
-   "cs": "Web indie studia a hry Sparks of Silt se scroll animacemi v čistém JavaScriptu.",
-   "en": "Site for an indie studio and its game Sparks of Silt, with scroll animations in plain JavaScript.",
-   "url": null,
-   "demo": false,
-   "status": null,
-   "stack": [
-    "Python",
-    "JavaScript",
-    "Flask"
-   ],
-   "lines": 2299,
-   "tests": true,
-   "updated": "2026-10-01",
-   "image": "https://vokudev.cz/projekty/shots/nagori-studio.webp"
   },
   {
    "name": "Trenér přijímaček",
@@ -375,6 +478,8 @@
    ],
    "lines": 3022,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-10-01",
    "image": "https://vokudev.cz/projekty/shots/trener-prijimacek.svg"
   },
@@ -393,6 +498,8 @@
    ],
    "lines": 1541,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-09-26",
    "image": "https://vokudev.cz/projekty/shots/zs-chrastany.svg"
   },
@@ -415,6 +522,8 @@
    ],
    "lines": 2858,
    "tests": false,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-09-21",
    "image": "https://vokudev.cz/projekty/shots/voiceshift.svg"
   },
@@ -435,6 +544,8 @@
    ],
    "lines": 8038,
    "tests": true,
+   "commits": 5,
+   "hot": true,
    "updated": "2026-09-15",
    "image": "https://vokudev.cz/projekty/shots/stardoms-lasergame.svg"
   },
@@ -454,6 +565,8 @@
    ],
    "lines": 1646,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-09-12",
    "image": "https://vokudev.cz/projekty/shots/hangar.svg"
   },
@@ -474,27 +587,10 @@
    ],
    "lines": 2851,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-09-11",
    "image": "https://vokudev.cz/projekty/shots/flybrain-tetris.svg"
-  },
-  {
-   "name": "Respawn: členská sekce",
-   "slug": "respawn-clenska-sekce",
-   "category": "klienti",
-   "cs": "Prototyp klientské zóny arény: profil hráče, historie her a žebříčky.",
-   "en": "Prototype member area for the arena: player profile, match history and ladders.",
-   "url": null,
-   "demo": false,
-   "status": null,
-   "stack": [
-    "Python",
-    "Flask",
-    "PWA"
-   ],
-   "lines": 6014,
-   "tests": false,
-   "updated": "2026-09-09",
-   "image": "https://vokudev.cz/projekty/shots/respawn-clenska-sekce.svg"
   },
   {
    "name": "FakeCraft",
@@ -513,6 +609,8 @@
    ],
    "lines": 7565,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-09-08",
    "image": "https://vokudev.cz/projekty/shots/fakecraft.svg"
   },
@@ -535,6 +633,8 @@
    ],
    "lines": 8204,
    "tests": true,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-08-27",
    "image": "https://vokudev.cz/projekty/shots/knowix.webp"
   },
@@ -554,6 +654,8 @@
    ],
    "lines": 9251,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-08-19",
    "image": "https://vokudev.cz/projekty/shots/mangaengine.svg"
   },
@@ -572,6 +674,8 @@
    ],
    "lines": 2692,
    "tests": false,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-08-18",
    "image": "https://vokudev.cz/projekty/shots/lolcoach.svg"
   },
@@ -590,6 +694,8 @@
    ],
    "lines": 14298,
    "tests": true,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-08-18",
    "image": "https://vokudev.cz/projekty/shots/anime-engine-pro-llm.svg"
   },
@@ -609,6 +715,8 @@
    ],
    "lines": 461,
    "tests": false,
+   "commits": 4,
+   "hot": false,
    "updated": "2026-08-06",
    "image": "https://vokudev.cz/projekty/shots/auto-deploy.svg"
   },
@@ -628,6 +736,8 @@
    ],
    "lines": 7382,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-08-03",
    "image": "https://vokudev.cz/projekty/shots/rychla-kola-srdce.svg"
   },
@@ -650,30 +760,10 @@
    ],
    "lines": 3086,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-08-01",
    "image": "https://vokudev.cz/projekty/shots/trading-212-monitor.svg"
-  },
-  {
-   "name": "Bakix",
-   "slug": "bakix",
-   "category": "web",
-   "cs": "AI studijní asistent nad Bakaláři s vlastním OAuth přihlášením a Premium přes Stripe.",
-   "en": "AI study assistant on top of Bakaláři with its own OAuth login and Stripe Premium.",
-   "url": "https://bakix.cz",
-   "demo": false,
-   "status": "live",
-   "stack": [
-    "Python",
-    "JavaScript",
-    "Flask",
-    "Gemini",
-    "Mistral",
-    "Stripe"
-   ],
-   "lines": 20350,
-   "tests": false,
-   "updated": "2026-07-25",
-   "image": "https://vokudev.cz/projekty/shots/bakix.webp"
   },
   {
    "name": "PostureGuard",
@@ -692,6 +782,8 @@
    ],
    "lines": 346,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-07-24",
    "image": "https://vokudev.cz/projekty/shots/postureguard.svg"
   },
@@ -710,6 +802,8 @@
    ],
    "lines": 9610,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-07-18",
    "image": "https://vokudev.cz/projekty/shots/nullstate.svg"
   },
@@ -731,6 +825,8 @@
    ],
    "lines": 6159,
    "tests": true,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-07-15",
    "image": "https://vokudev.cz/projekty/shots/mestecko-palermo.svg"
   },
@@ -748,28 +844,10 @@
    ],
    "lines": 894,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-07-15",
    "image": "https://vokudev.cz/projekty/shots/vlastni-cli-agent.svg"
-  },
-  {
-   "name": "8.B → 9.B",
-   "slug": "8b-9b",
-   "category": "web",
-   "cs": "Malý web s profily spolužáků na konec školního roku.",
-   "en": "A small end-of-year site with profiles of my classmates.",
-   "url": null,
-   "demo": false,
-   "status": null,
-   "stack": [
-    "Python",
-    "JavaScript",
-    "Flask",
-    "three.js"
-   ],
-   "lines": 5441,
-   "tests": false,
-   "updated": "2026-07-14",
-   "image": "https://vokudev.cz/projekty/shots/8b-9b.svg"
   },
   {
    "name": "Parcel",
@@ -788,6 +866,8 @@
    ],
    "lines": 3891,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-07-13",
    "image": "https://vokudev.cz/projekty/shots/parcel.svg"
   },
@@ -807,6 +887,8 @@
    ],
    "lines": 1422,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-07-12",
    "image": "https://vokudev.cz/projekty/shots/hack-sandbox.svg"
   },
@@ -828,6 +910,8 @@
    ],
    "lines": 1255,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-07-09",
    "image": "https://vokudev.cz/projekty/shots/bunkr.svg"
   },
@@ -846,6 +930,8 @@
    ],
    "lines": 807,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-07-06",
    "image": "https://vokudev.cz/projekty/shots/roblox-mcp.svg"
   },
@@ -864,6 +950,8 @@
    ],
    "lines": 1787,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-07-02",
    "image": "https://vokudev.cz/projekty/shots/webly.svg"
   },
@@ -884,6 +972,8 @@
    ],
    "lines": 839,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-06-29",
    "image": "https://vokudev.cz/projekty/shots/geoguessr.svg"
   },
@@ -902,6 +992,8 @@
    ],
    "lines": 499,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-06-26",
    "image": "https://vokudev.cz/projekty/shots/mc-server-panel.svg"
   },
@@ -922,6 +1014,8 @@
    ],
    "lines": 1162,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-06-24",
    "image": "https://vokudev.cz/projekty/shots/music-visualizer.svg"
   },
@@ -940,6 +1034,8 @@
    ],
    "lines": 524,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-06-24",
    "image": "https://vokudev.cz/projekty/shots/bakix-monitor.svg"
   },
@@ -960,6 +1056,8 @@
    ],
    "lines": 986,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-06-21",
    "image": "https://vokudev.cz/projekty/shots/prijimacky-data.svg"
   },
@@ -979,6 +1077,8 @@
    ],
    "lines": 3512,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-06-15",
    "image": "https://vokudev.cz/projekty/shots/dustbound.svg"
   },
@@ -1001,6 +1101,8 @@
    ],
    "lines": 2339,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-06-07",
    "image": "https://vokudev.cz/projekty/shots/screen-time.svg"
   },
@@ -1021,6 +1123,8 @@
    ],
    "lines": 995,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-06-02",
    "image": "https://vokudev.cz/projekty/shots/pwa-remote.svg"
   },
@@ -1041,6 +1145,8 @@
    ],
    "lines": 30460,
    "tests": false,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-05-30",
    "image": "https://vokudev.cz/projekty/shots/lasergame-prvni-verze.svg"
   },
@@ -1060,6 +1166,8 @@
    ],
    "lines": 4258,
    "tests": false,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-05-30",
    "image": "https://vokudev.cz/projekty/shots/lasergame-stats.svg"
   },
@@ -1082,6 +1190,8 @@
    ],
    "lines": 10393,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-05-26",
    "image": "https://vokudev.cz/projekty/shots/bakix-hackathon.svg"
   },
@@ -1100,6 +1210,8 @@
    ],
    "lines": 1136,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-05-19",
    "image": "https://vokudev.cz/projekty/shots/server-dashboard.svg"
   },
@@ -1119,6 +1231,8 @@
    ],
    "lines": 592,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-05-19",
    "image": "https://vokudev.cz/projekty/shots/claude-usage.svg"
   },
@@ -1137,6 +1251,8 @@
    ],
    "lines": 8161,
    "tests": false,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-05-13",
    "image": "https://vokudev.cz/projekty/shots/eeebox.svg"
   },
@@ -1156,6 +1272,8 @@
    ],
    "lines": 2701,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-05-10",
    "image": "https://vokudev.cz/projekty/shots/sachy-s-ai.svg"
   },
@@ -1175,6 +1293,8 @@
    ],
    "lines": 2079,
    "tests": true,
+   "commits": 1,
+   "hot": false,
    "updated": "2026-04-05",
    "image": "https://vokudev.cz/projekty/shots/os-asistent.svg"
   },
@@ -1195,6 +1315,8 @@
    ],
    "lines": 275,
    "tests": false,
+   "commits": 0,
+   "hot": false,
    "updated": "2026-04-02",
    "image": "https://vokudev.cz/projekty/shots/hlasovy-asistent.svg"
   }

@@ -39,6 +39,9 @@ kbd { display: inline-block; min-width: 1.45em; padding: 0 .3em; text-align: cen
 .p__star { font-family: var(--mono); font-size: 16px; line-height: 1; color: var(--faint); transition: transform .35s var(--ease), color .2s; }
 .p[data-status="live"] .p__star { color: var(--olive); }
 .p[data-status="active"] .p__star { color: var(--accent); }
+.p[data-hot="1"] .p__star { color: var(--clay); font-weight: 700; }
+.status--hot { color: var(--accent); }
+.status--hot::before { background: var(--clay); border-color: var(--clay); box-shadow: 0 0 0 3px color-mix(in srgb, var(--clay) 25%, transparent); }
 .p__row:hover .p__star { transform: rotate(45deg) scale(1.2); }
 .p__name { font-family: var(--mono); font-size: 15.5px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .p__dots { height: 1em; overflow: hidden; font-family: var(--mono); font-size: 12px; color: var(--hair); white-space: nowrap; }

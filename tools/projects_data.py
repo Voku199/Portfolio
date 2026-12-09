@@ -20,6 +20,12 @@ Pole projektu:
 
 SITE_URL = "https://vokudev.cz"
 
+# „Často měním“ na /projekty/: počítá se jen to, co je pushnuté (commity na origin/*)
+# za posledních HOT_DAYS dní. Ukáže se max HOT_MAX projektů s aspoň HOT_MIN commity.
+HOT_DAYS = 90
+HOT_MIN = 3
+HOT_MAX = 6
+
 CATEGORIES = [
     ("klienti", "Zakázky", "Client work"),
     ("web", "Weby a aplikace", "Web & apps"),

@@ -60,6 +60,7 @@
       <input type="search" id="q" placeholder="Hledat… (např. Flask)" data-t-ph="search" aria-label="Hledat projekt" data-t-aria="searchLabel" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
     <select class="sort" id="sort" aria-label="Řazení" data-t-aria="sortLabel">
       <option value="date" data-t="sortDate">Naposledy</option>
+      <option value="commits" data-t="sortCommits">Nejčastěji měním</option>
       <option value="lines" data-t="sortLines">Největší</option>
       <option value="name" data-t="sortName">A–Z</option>
     </select>
@@ -91,7 +92,9 @@
     "figProjects": "projects", "figLines": "lines of code", "figLangs": "languages", "figLive": "live in production",
     "filterLabel": "Category", "all": "All", "liveFilter": "Try it live",
     "search": "Search… (e.g. Flask)", "searchLabel": "Search projects", "sortLabel": "Sort",
-    "sortDate": "Recent", "sortLines": "Largest", "sortName": "A–Z",
+    "sortDate": "Recent", "sortCommits": "Most updated", "sortLines": "Largest", "sortName": "A–Z",
+    "hotFilter": "Often updated", "hot": "Often updated",
+    "factCommits": "commits in 90 days", "factCommitsFew": "commits in 90 days",
     "empty": "Nothing like that here yet. Try another word…", "paneLabel": "Project detail",
     "keys": "<kbd>↑</kbd><kbd>↓</kbd> select &nbsp; <kbd>/</kbd> search &nbsp; <kbd>Enter</kbd> open",
     "note": "A script builds this page straight from my code, the descriptions are by hand. As of {{UPDATED_CS}}.",
